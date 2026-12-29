@@ -1,0 +1,11 @@
+<!-- BASE DE TRAVAIL : valider les SID et champs sur la version installée avec wazuh-logtest.
+     Ne pas déployer avant d'avoir confirmé les règles parentes et les événements décodés. -->
+<group name="local,custom,">
+  <!-- Exemple SSH : parent 5716 à confirmer dans le ruleset réellement installé. -->
+  <rule id="100200" level="10">
+    <if_sid>5716</if_sid>
+    <description>LAB - événement SSH à examiner (SID parent à confirmer)</description>
+    <group>authentication_failures,</group>
+  </rule>
+  <!-- Ajouter les règles sudo et FIM après observation des événements réels. -->
+</group>
